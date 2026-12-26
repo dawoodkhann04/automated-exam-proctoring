@@ -3,6 +3,8 @@ import cors from "cors";
 import mongoose from "mongoose";
 import { env } from "./config/env.js";
 import authRoutes from "./routes/auth.routes.js";
+import examinerRoutes from "./routes/examiner.routes.js";
+import studentRoutes from "./routes/student.routes.js";
 import { errorHandler, notFound } from "./middleware/errorHandler.js";
 
 /**
@@ -32,6 +34,8 @@ app.get("/api/health", (_req, res) => {
 });
 
 app.use("/api/auth", authRoutes);
+app.use("/api/examiner", examinerRoutes);
+app.use("/api/student", studentRoutes);
 
 // These two must stay last.
 app.use(notFound);

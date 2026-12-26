@@ -24,6 +24,18 @@ export const errorHandler: ErrorRequestHandler = (err, _req, res, _next) => {
     return;
   }
 
+  // A malformed id in the URL, e.g. /exams/abc.
+  if (err?.name === "CastError") {
+    res.status(404).json({ success: false, message: "Not found." });
+    return;
+  }
+
+  // Data that broke a database rule (normally caught earlier by validate()).
+  if (err?.name === "ValidationError") {
+    res.status(400).json({ success: false, message: "Some of the data is not valid." });
+    return;
+  }
+
   console.error(err);
   res.status(500).json({
     success: false,

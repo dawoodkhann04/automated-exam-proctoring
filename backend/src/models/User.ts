@@ -19,6 +19,8 @@ const userSchema = new Schema(
     passwordHash: { type: String, required: true, select: false },
     role: { type: String, enum: USER_ROLES, required: true },
     phone: { type: String, trim: true },
+    /** University registration number (students), e.g. "FA22-BCS-045". */
+    registrationNo: { type: String, trim: true },
     tokenVersion: { type: Number, default: 0, select: false },
   },
   { timestamps: true }, // adds createdAt and updatedAt
@@ -36,6 +38,7 @@ export interface PublicUser {
   email: string;
   role: UserRole;
   phone?: string;
+  registrationNo?: string;
 }
 
 export function toPublicUser(user: UserDocument): PublicUser {
@@ -45,5 +48,6 @@ export function toPublicUser(user: UserDocument): PublicUser {
     email: user.email,
     role: user.role as UserRole,
     ...(user.phone && { phone: user.phone }),
+    ...(user.registrationNo && { registrationNo: user.registrationNo }),
   };
 }

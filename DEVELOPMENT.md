@@ -53,18 +53,37 @@ docker compose ps
 
 ## 2. Backend
 
-`backend/.env` (not committed to Git — create it on each machine):
+`backend/.env` (not committed to Git — create it on each machine by copying
+`backend/.env.example` and putting in a long random `JWT_SECRET`):
 ```
 PORT=5000
 MONGO_URI=mongodb://127.0.0.1:27017/exam_proctoring
+JWT_SECRET=<long random string, see .env.example>
+JWT_EXPIRES_IN=1d
+CLIENT_ORIGIN=http://localhost:5173
 ```
 
 ```
 cd backend
 npm install
+npm run seed      # first time only: demo accounts, exams and results
 npm run dev
 ```
 Open http://localhost:5000/api/health — `"database": "connected"` means it worked.
+
+Useful backend commands:
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Start the API (restarts when you save a file) |
+| `npm run seed` | Add demo data that is missing (safe to repeat) |
+| `npm run seed -- --reset` | Delete all exams, attempts and events, then reload fresh demo data (accounts are kept) |
+| `npm test` | Run the automated API tests (uses a separate test database) |
+| `npm run typecheck` | Check the TypeScript code for errors |
+
+Demo accounts (password `Password123` for all): `student@demo.edu`,
+`bilal@demo.edu`, `fatima@demo.edu` (students); `examiner@demo.edu`,
+`hina@demo.edu` (examiners).
 
 ## 3. Frontend
 ```
@@ -83,4 +102,4 @@ and run `npm install` again. (Using Git to move the code avoids this, because
 `node_modules` is not committed.)
 
 Database data is **not** shared between the machines — each has its own Docker
-volume. Demo data will be loaded by a seed script in a later backend phase.
+volume. Run `npm run seed` in `backend/` on each machine to load the demo data.

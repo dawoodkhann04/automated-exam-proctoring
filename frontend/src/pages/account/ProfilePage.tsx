@@ -13,7 +13,6 @@ import { Input } from "@/components/ui/input"
 import { Separator } from "@/components/ui/separator"
 import { useAuth } from "@/hooks/useAuth"
 import { getInitials } from "@/lib/user"
-import { MOCK_ACADEMIC_DETAILS } from "@/mocks/profile"
 import { profileSchema, type ProfileFormValues } from "@/schemas/account"
 import { authService } from "@/services/authService"
 
@@ -38,6 +37,13 @@ export function ProfilePage() {
 
   const roleLabel = user.role === "student" ? "Student" : "Examiner"
 
+  // Read-only details from the account record (only the server can change them).
+  const accountDetails = [
+    { label: "Role", value: roleLabel },
+    ...(user.role === "student" ? [{ label: "Registration no.", value: user.registrationNo ?? "Not set" }] : []),
+    { label: "Email", value: user.email },
+  ]
+
   async function onSubmit(values: ProfileFormValues) {
     try {
       const saved = await authService.updateProfile({ name: values.name, phone: values.phone })
@@ -53,7 +59,7 @@ export function ProfilePage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <PageHeader title="Profile" description="Your personal and academic information." />
+      <PageHeader title="Profile" description="Your account and personal information." />
 
       <div className="grid gap-6 lg:grid-cols-3">
         {/* Summary card */}
@@ -75,7 +81,7 @@ export function ProfilePage() {
           <Separator />
           <CardContent>
             <dl className="space-y-3">
-              {MOCK_ACADEMIC_DETAILS[user.role].map((detail) => (
+              {accountDetails.map((detail) => (
                 <div key={detail.label} className="flex justify-between gap-4 text-sm">
                   <dt className="text-muted-foreground">{detail.label}</dt>
                   <dd className="text-right font-medium">{detail.value}</dd>

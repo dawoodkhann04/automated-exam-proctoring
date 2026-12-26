@@ -1,28 +1,23 @@
 /**
- * ⚠️ MOCK QUESTION BANK — pretend this lives on the server.
- *
- * It includes the correct answers (`correct` = index of the right option).
- * Only examService (our fake "server") reads this file. The exam page only
- * receives questions WITHOUT answers, exactly like the real API will do,
- * so students can't find answers by inspecting the browser.
+ * Demo question bank (copied from the frontend mock data) used by the seed
+ * script, so the real database starts with the same exams the UI was built with.
+ * `correct` is the index of the right option (0 = first).
  */
-
-export interface BankQuestion {
-  text: string
-  options: string[]
-  /** Index into `options` of the correct answer (0 = first). */
-  correct: number
-  marks: number
+export interface DemoQuestion {
+  text: string;
+  options: string[];
+  correct: number;
+  marks: number;
 }
 
-const q = (text: string, options: string[], correct: number, marks = 2): BankQuestion => ({
+const q = (text: string, options: string[], correct: number, marks = 2): DemoQuestion => ({
   text,
   options,
   correct,
   marks,
 })
 
-export const QUESTION_BANK: Record<string, BankQuestion[]> = {
+export const DEMO_QUESTIONS: Record<string, DemoQuestion[]> = {
   // Data Structures — Midterm (20 × 2 = 40 marks)
   "exam-ds-mid": [
     q("Which data structure follows First-In, First-Out (FIFO) order?", ["Stack", "Queue", "Binary tree", "Graph"], 1),
@@ -72,16 +67,4 @@ export const QUESTION_BANK: Record<string, BankQuestion[]> = {
     q("If det(A) ≠ 0, the system Ax = b has…", ["No solution", "A unique solution", "Infinitely many solutions", "Exactly two solutions"], 1),
     q("The 2 × 2 matrix [[a, b], [c, d]] has an inverse when…", ["a + d ≠ 0", "ab − cd ≠ 0", "ad − bc ≠ 0", "a = d"], 2),
   ],
-}
-
-/** Fallback so any exam can be opened in the demo, even without a written bank. */
-export function sampleQuestions(count: number, courseName: string, marksEach: number): BankQuestion[] {
-  return Array.from({ length: count }, (_, i) =>
-    q(
-      `Sample question ${i + 1} for ${courseName}. (Placeholder — real questions are added by the examiner.)`,
-      ["Option A", "Option B", "Option C", "Option D"],
-      i % 4,
-      marksEach,
-    ),
-  )
 }

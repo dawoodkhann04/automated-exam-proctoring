@@ -37,12 +37,14 @@ export type StatusValue =
 
 /** The logged-in user, as returned by the backend (never includes the password). */
 export interface CurrentUser {
-  /** Database id. Optional only because the remaining mock data has no ids. */
+  /** Database id. Optional only because the design-system demo users have none. */
   id?: string
   name: string
   email: string
   role: UserRole
   phone?: string
+  /** Students only, e.g. "FA22-BCS-045". */
+  registrationNo?: string
 }
 
 export * from "./exam"
